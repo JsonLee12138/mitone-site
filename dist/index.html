@@ -64,6 +64,8 @@
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1px solid #5d5a55; border-radius: 999px; text-decoration: none; font-weight: 650; }
     .button.primary { color: #171410; background: var(--orange); border-color: var(--orange); }
     .button:hover, .button:focus-visible { transform: translateY(-2px); }
+    .button:disabled { cursor: not-allowed; opacity: .58; }
+    .button:disabled:hover { transform: none; }
     .hero-note { margin-top: 20px; color: #85817a; font-size: .8rem; letter-spacing: .04em; }
     .lens-stage { position: relative; min-height: 590px; display: grid; place-items: center; }
     .lens-stage::before {
@@ -174,10 +176,11 @@
         <h1>让影调<span>有迹可循</span></h1>
         <p class="hero-copy">米调云创是面向小米手机摄影用户的专业模式预设创作与分享平台。发现创作者的影调方案，读懂关键参数，把灵感带回你的相机。</p>
         <div class="hero-actions">
+          <button class="button primary" type="button" disabled aria-describedby="apk-placeholder">下载 Android APK</button>
           <a class="button primary" href="#screens">预览产品</a>
           <a class="button" href="#workflow">了解使用方式</a>
         </div>
-        <p class="hero-note">当前版本聚焦小米相机专业模式预设</p>
+        <p class="hero-note" id="apk-placeholder">Android APK 下载链接即将提供 · 当前版本聚焦小米相机专业模式预设</p>
       </div>
       <div class="lens-stage" aria-label="米调云创品牌视觉">
         <div class="logo-card"><img src="assets/logo.png" alt="米调云创 logo"></div>
