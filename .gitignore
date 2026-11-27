@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+*.local
+.agents/
+skills-lock.json
+.impeccable/
+.openai/

@@ -1,0 +1,32 @@
+{
+  "name": "mitone-cloud-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-app-data.mjs",
+    "dev": "astro dev",
+    "build": "node scripts/sync-app-data.mjs && astro build",
+    "preview": "astro preview",
+    "check": "astro check && vp check",
+    "test": "node --test scripts/test-app-data.mjs scripts/test-i18n.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@unocss/astro": "^66.13.0",
+    "@unocss/reset": "^66.13.0",
+    "astro": "^7.4.13",
+    "lucide-react": "^1.77.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "unocss": "^66.13.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.0",
+    "vite-plus": "^1.7.0"
+  },
+  "packageManager": "pnpm@12.16.1"
+}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>米调云创 OG</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #050507;
+        color: #f5f5f7;
+        font-family:
+          -apple-system, "PingFang SC", "MiSans", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .canvas {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        padding: 64px 72px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        align-items: center;
+        overflow: hidden;
+      }
+      .glow-1 {
+        position: absolute;
+        width: 560px;
+        height: 560px;
+        top: -220px;
+        right: -120px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(64, 52, 120, 0.55) 0%, transparent 70%);
+        filter: blur(80px);
+      }
+      .glow-2 {
+        position: absolute;
+        width: 480px;
+        height: 480px;
+        top: -160px;
+        left: -180px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(26, 62, 96, 0.5) 0%, transparent 70%);
+        filter: blur(80px);
+      }
+      .glow-3 {
+        position: absolute;
+        width: 620px;
+        height: 360px;
+        bottom: -200px;
+        left: 160px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 159, 10, 0.14) 0%, transparent 70%);
+        filter: blur(80px);
+      }
+      .copy {
+        position: relative;
+        z-index: 2;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 34px;
+      }
+      .brand img {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .brand-name {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(30, 30, 34, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 14px;
+        color: rgba(235, 235, 245, 0.72);
+        margin-bottom: 24px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ff9f0a;
+      }
+      h1 {
+        margin: 0 0 20px;
+        font-size: 72px;
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+      }
+      h1 span {
+        display: block;
+        color: #ff9f0a;
+      }
+      p {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.5;
+        color: rgba(235, 235, 245, 0.65);
+        max-width: 520px;
+      }
+      .visual {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .phone-frame {
+        width: 310px;
+        padding: 10px;
+        border-radius: 40px;
+        background: rgba(30, 30, 34, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+        transform: translateY(28px);
+      }
+      .phone-frame img {
+        display: block;
+        width: 100%;
+        border-radius: 30px;
+      }
+      .meta-pill {
+        position: absolute;
+        left: -36px;
+        bottom: 118px;
+        padding: 14px 18px;
+        border-radius: 18px;
+        background: rgba(20, 20, 24, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(20px);
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        gap: 6px 18px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+      }
+      .meta-pill span:nth-child(odd) {
+        color: rgba(235, 235, 245, 0.45);
+      }
+      .meta-pill span:nth-child(even) {
+        color: #ff9f0a;
+        font-weight: 700;
+        text-align: right;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="glow-1"></div>
+      <div class="glow-2"></div>
+      <div class="glow-3"></div>
+      <div class="copy">
+        <div class="brand">
+          <img src="../../src/assets/brand/logo.png" alt="米调云创" />
+          <span class="brand-name">米调云创 · MiTone Cloud</span>
+        </div>
+        <div class="eyebrow"><span class="dot"></span>小米 / Redmi 专业模式预设平台</div>
+        <h1>分享你的影调<span>让好照片有迹可循</span></h1>
+        <p>发现创作者参数方案，智能检测机型兼容，一键生成相机预设文件。</p>
+      </div>
+      <div class="visual">
+        <div class="phone-frame">
+          <img src="../../src/assets/screens/detail.png" alt="米调云创预设详情界面" />
+        </div>
+        <div class="meta-pill">
+          <span>WB</span><span>4750K</span> <span>SHUTTER</span><span>1/60</span> <span>ISO</span
+          ><span>AUTO</span> <span>EV</span><span>0</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "available": true,
+  "versionName": "0.1.4",
+  "versionCode": 5,
+  "url": "https://cos.chengxiang.store/mitone-cloud/public/1795789031743aa78c-86ba-4228-9b98-59a42b203f5d.apk",
+  "sizeBytes": 76891718,
+  "sha256": "5a318e06539dce885510d9e826848764fa29c1415ef553c50636657d8752d6cf",
+  "notes": "v0.1.4 更新：\r\n- 补齐雪景、雨景、车拍、花卉、宠物与日落场景参考图\r\n- 修复参考图删除与调色预览交互\r\n- 支持官网直连获取最新版安装包",
+  "updatedAt": "2026-11-27T22:19:19.471046+08:00"
+}

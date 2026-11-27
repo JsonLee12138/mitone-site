@@ -1,0 +1,30 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { Content } from '../data/legal/privacy.md';
+import { getCopy } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const copy = getCopy('zh');
+---
+
+<BaseLayout
+  locale="zh"
+  title={copy.meta.privacyTitle}
+  description={copy.meta.privacyDescription}
+  subpath="privacy"
+>
+  <Header locale="zh" isLegalPage={true} />
+  <main class="flex-1 py-14 sm:py-20">
+    <div class="mx-auto max-w-[820px] px-4 sm:px-6 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-[13px] text-ink-secondary">
+        <span>{copy.legal.updatedSourceNote}</span>
+        <a href="/" class="text-accent hover:underline no-underline">{copy.legal.backToHome}</a>
+      </div>
+      <article class="glass-strong p-6 sm:p-10 legal-prose">
+        <Content />
+      </article>
+    </div>
+  </main>
+  <Footer locale="zh" />
+</BaseLayout>

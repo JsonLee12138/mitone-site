@@ -1,0 +1,36 @@
+/* 米调云创 Design Tokens · v2 Dark Frosted Glass */
+
+:root {
+  color-scheme: dark;
+
+  --bg-page: #050507;
+  --bg-elevated: #0d0d11;
+  --bg-inset: #131318;
+
+  --glass: rgba(30, 30, 34, 0.55);
+  --glass-strong: rgba(20, 20, 24, 0.7);
+  --glass-on-image: rgba(10, 10, 13, 0.38);
+
+  --stroke-glass: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: rgba(235, 235, 245, 0.6);
+  --text-tertiary: rgba(235, 235, 245, 0.36);
+
+  --accent: #ff9f0a;
+  --accent-hover: #ffb340;
+  --accent-soft: rgba(255, 159, 10, 0.16);
+  --on-accent: #0a0a0c;
+
+  --surface-selected: rgba(255, 255, 255, 0.92);
+
+  --ok: #30d158;
+  --ok-soft: rgba(48, 209, 88, 0.14);
+  --error: #ff453a;
+  --error-soft: rgba(255, 69, 58, 0.14);
+
+  --ambient-purple: rgba(64, 52, 120, 0.5);
+  --ambient-blue: rgba(26, 62, 96, 0.45);
+  --ambient-warm: rgba(255, 159, 10, 0.07);
+}

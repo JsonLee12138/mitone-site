@@ -1,0 +1,185 @@
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family:
+      -apple-system, BlinkMacSystemFont, "PingFang SC", "MiSans", "Hiragino Sans GB",
+      "Microsoft YaHei", "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+}
+
+.ambient-orb-purple {
+  width: 560px;
+  height: 560px;
+  top: -220px;
+  right: -140px;
+  background: radial-gradient(circle, var(--ambient-purple) 0%, transparent 70%);
+}
+
+.ambient-orb-blue {
+  width: 500px;
+  height: 500px;
+  top: -160px;
+  left: -180px;
+  background: radial-gradient(circle, var(--ambient-blue) 0%, transparent 70%);
+}
+
+.ambient-orb-warm {
+  width: 680px;
+  height: 420px;
+  bottom: -220px;
+  left: 12%;
+  background: radial-gradient(circle, var(--ambient-warm) 0%, transparent 70%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.screens-rail {
+  scrollbar-width: none;
+}
+
+.screens-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.legal-prose {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  font-size: 0.97rem;
+}
+
+.legal-prose h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--text-primary);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.legal-prose h2 {
+  margin: 2.25rem 0 0.9rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.legal-prose h3 {
+  margin: 1.5rem 0 0.65rem;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+.legal-prose p {
+  margin: 0 0 1rem;
+}
+
+.legal-prose ul,
+.legal-prose ol {
+  margin: 0 0 1.1rem;
+  padding-left: 1.4rem;
+}
+
+.legal-prose li {
+  margin: 0.4rem 0;
+}
+
+.legal-prose strong {
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+.legal-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0 1.5rem;
+  border-collapse: collapse;
+  border: 1px solid var(--stroke-glass);
+  border-radius: 14px;
+  background: var(--glass);
+  font-size: 0.9rem;
+}
+
+.legal-prose thead {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.legal-prose th,
+.legal-prose td {
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-prose th {
+  color: var(--text-primary);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

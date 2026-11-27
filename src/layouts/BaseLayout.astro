@@ -1,0 +1,126 @@
+---
+import '../styles/global.css';
+import releaseData from '../data/release.json';
+import { LOCALES, getCopy, localePath, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  subpath?: string;
+}
+
+const { locale, title, description, subpath = '' } = Astro.props;
+const copy = getCopy(locale);
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : '';
+const hasSite = siteOrigin.length > 0;
+const canonicalUrl = hasSite ? `${siteOrigin}${localePath(locale, subpath)}` : '';
+const ogImageUrl = hasSite ? `${siteOrigin}/og-image.png` : '';
+const showHreflang = hasSite && subpath === '';
+
+const OG_LOCALE_MAP: Record<Locale, string> = {
+  zh: 'zh_CN',
+  en: 'en_US',
+};
+
+const releaseVersion =
+  releaseData && 'available' in releaseData && releaseData.available && 'versionName' in releaseData
+    ? String(releaseData.versionName)
+    : undefined;
+
+const jsonLdGraph = hasSite
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': `${siteOrigin}/#website`,
+          name: '米调云创',
+          alternateName: ['MiTone Cloud', 'mitone-cloud'],
+          url: siteOrigin,
+          inLanguage: copy.htmlLang,
+        },
+        {
+          '@type': 'MobileApplication',
+          '@id': `${siteOrigin}/#app`,
+          name: '米调云创',
+          alternateName: 'MiTone Cloud',
+          operatingSystem: 'Android',
+          applicationCategory: copy.meta.appCategory,
+          inLanguage: copy.htmlLang,
+          description,
+          url: siteOrigin,
+          image: ogImageUrl,
+          ...(releaseVersion ? { softwareVersion: releaseVersion } : {}),
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'CNY',
+          },
+        },
+      ],
+    }
+  : null;
+---
+
+<!doctype html>
+<html lang={copy.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={copy.meta.keywords} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#050507" />
+    <link rel="icon" type="image/png" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    {hasSite && <link rel="canonical" href={canonicalUrl} />}
+    {
+      showHreflang &&
+        LOCALES.map((loc) => (
+          <link rel="alternate" hreflang={loc} href={`${siteOrigin}${localePath(loc, subpath)}`} />
+        ))
+    }
+    {
+      showHreflang && (
+        <link rel="alternate" hreflang="x-default" href={`${siteOrigin}${localePath('zh', subpath)}`} />
+      )
+    }
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={copy.brand.name} />
+    <meta property="og:locale" content={OG_LOCALE_MAP[locale]} />
+    {
+      LOCALES.filter((loc) => loc !== locale).map((loc) => (
+        <meta property="og:locale:alternate" content={OG_LOCALE_MAP[loc]} />
+      ))
+    }
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {hasSite && <meta property="og:url" content={canonicalUrl} />}
+    {hasSite && <meta property="og:image" content={ogImageUrl} />}
+    {hasSite && <meta property="og:image:width" content="1200" />}
+    {hasSite && <meta property="og:image:height" content="630" />}
+    {hasSite && <meta property="og:image:alt" content={copy.meta.ogImageAlt} />}
+
+    <meta name="twitter:card" content={hasSite ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {hasSite && <meta name="twitter:image" content={ogImageUrl} />}
+    {hasSite && <meta name="twitter:image:alt" content={copy.meta.ogImageAlt} />}
+
+    {jsonLdGraph && <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />}
+  </head>
+  <body class="bg-page text-ink antialiased">
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="ambient-orb ambient-orb-purple"></div>
+      <div class="ambient-orb ambient-orb-blue"></div>
+      <div class="ambient-orb ambient-orb-warm"></div>
+    </div>
+    <div class="relative z-10 min-h-screen flex flex-col">
+      <slot />
+    </div>
+  </body>
+</html>

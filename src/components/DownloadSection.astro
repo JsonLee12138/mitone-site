@@ -1,0 +1,222 @@
+---
+import { Download, ShieldCheck, Smartphone } from 'lucide-react';
+import releaseData from '../data/release.json';
+import { getCopy, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+interface ReleaseAvailable {
+  available: true;
+  versionName: string;
+  versionCode: number;
+  url: string;
+  sizeBytes: number;
+  sha256: string;
+  notes: string;
+  updatedAt: string;
+}
+
+interface ReleaseUnavailable {
+  available: false;
+}
+
+type ReleaseSnapshot = ReleaseAvailable | ReleaseUnavailable;
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const release = releaseData as ReleaseSnapshot;
+const apiBase = (import.meta.env.PUBLIC_MITONE_API_BASE_URL || 'https://mitone-api.chiyu.site').replace(
+  /\/$/,
+  '',
+);
+
+function formatMegabytes(bytes: number): string {
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+---
+
+<section
+  id="download"
+  class="py-20 sm:py-24 border-t border-hairline"
+  data-release-section
+  data-api-base={apiBase}
+  data-cta-prefix={copy.download.availableCtaPrefix}
+>
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+    <div class="glass-strong p-6 sm:p-10 md:p-12">
+      <div class="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+        <div>
+          <p class="m-0 text-[12px] font-semibold tracking-[0.16em] uppercase text-accent tabular">
+            {copy.download.kicker}
+          </p>
+          <h2 class="mt-3 mb-4 text-[clamp(1.9rem,4vw,3rem)] font-bold leading-[1.1] tracking-[-0.025em] text-ink">
+            {copy.download.title}
+          </h2>
+          <p class="m-0 max-w-[560px] text-[15.5px] leading-relaxed text-ink-secondary">
+            {copy.download.intro}
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            <a
+              class:list={['btn-primary', !release.available && 'hidden']}
+              href={release.available ? release.url : '#download'}
+              download
+              data-release-available
+              data-release-link
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span data-release-cta>
+                {
+                  release.available
+                    ? `${copy.download.availableCtaPrefix} v${release.versionName}`
+                    : copy.download.availableCtaPrefix
+                }
+              </span>
+            </a>
+
+            <button
+              type="button"
+              disabled
+              aria-describedby="apk-release-status"
+              class:list={['btn-primary', release.available && 'hidden']}
+              data-release-pending
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>{copy.download.pendingCta}</span>
+            </button>
+
+            <span class="chip">
+              <Smartphone className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              <span>{copy.download.requirementsValue}</span>
+            </span>
+          </div>
+
+          <p
+            id="apk-release-status"
+            class:list={[
+              'mt-4 mb-0 text-[13.5px] leading-relaxed text-ink-secondary',
+              release.available && 'hidden',
+            ]}
+            data-release-pending
+          >
+            {copy.download.pendingStatus}
+          </p>
+        </div>
+
+        <div class="glass p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 border-b border-hairline pb-3">
+            <span class="text-[12.5px] font-medium text-ink-secondary">
+              {copy.download.requirementsLabel}
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-[12px] font-medium text-ok">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              {copy.download.verifiedBadge}
+            </span>
+          </div>
+
+          <dl
+            class:list={['m-0 space-y-3 text-[13px]', !release.available && 'hidden']}
+            data-release-available
+          >
+            <div class="flex items-center justify-between gap-4">
+              <dt class="text-ink-secondary">{copy.download.sizeLabel}</dt>
+              <dd class="m-0 font-semibold text-ink tabular" data-release-size>
+                {release.available ? formatMegabytes(release.sizeBytes) : ''}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-ink-secondary mb-1">{copy.download.shaLabel}</dt>
+              <dd
+                class="m-0 break-all rounded-[10px] border border-hairline bg-[rgba(10,10,13,0.45)] px-3 py-2 text-[11.5px] text-ink-secondary tabular"
+                data-release-sha
+              >
+                {release.available ? release.sha256 : ''}
+              </dd>
+            </div>
+            <div class:list={[!(release.available && release.notes) && 'hidden']} data-release-notes-wrap>
+              <dt class="text-ink-secondary mb-1">{copy.download.notesLabel}</dt>
+              <dd class="m-0 text-ink-secondary leading-relaxed whitespace-pre-line" data-release-notes>
+                {release.available ? release.notes : ''}
+              </dd>
+            </div>
+          </dl>
+
+          <dl
+            class:list={['m-0 space-y-3 text-[13px]', release.available && 'hidden']}
+            data-release-pending
+          >
+            <div class="flex items-center justify-between gap-4">
+              <dt class="text-ink-secondary">Android</dt>
+              <dd class="m-0 font-medium text-ink">Xiaomi / Redmi</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <dt class="text-ink-secondary">Camera</dt>
+              <dd class="m-0 font-medium text-ink">Pro Mode Preset ZIP</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <dt class="text-ink-secondary">Root</dt>
+              <dd class="m-0 font-medium text-ok">No Root Required</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const sections = document.querySelectorAll<HTMLElement>('[data-release-section]');
+  if (sections.length > 0) {
+    const apiBase = sections[0].dataset.apiBase || 'https://mitone-api.chiyu.site';
+    fetch(`${apiBase}/app/v1/releases/latest`, { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (!payload || payload.code !== 0 || !payload.data) return;
+        const data = payload.data;
+        const rel = data.available === true && data.release && typeof data.release === 'object' ? data.release : null;
+        if (!rel) return;
+
+        const versionName = typeof rel.versionName === 'string' ? rel.versionName.trim() : '';
+        const url = typeof rel.url === 'string' ? rel.url.trim() : '';
+        const sha256 = typeof rel.sha256 === 'string' ? rel.sha256.trim().toLowerCase() : '';
+        const sizeBytes = typeof rel.sizeBytes === 'number' ? rel.sizeBytes : 0;
+        const notes = typeof rel.notes === 'string' ? rel.notes.trim() : '';
+
+        if (!versionName || !url.startsWith('https://') || !/^[a-f0-9]{64}$/.test(sha256) || sizeBytes <= 0) {
+          return;
+        }
+
+        const formattedSize = `${(sizeBytes / (1024 * 1024)).toFixed(2)} MB`;
+        for (const section of sections) {
+          const prefix = section.dataset.ctaPrefix || 'Download APK';
+          const linkEl = section.querySelector<HTMLAnchorElement>('[data-release-link]');
+          const ctaEl = section.querySelector<HTMLElement>('[data-release-cta]');
+          const sizeEl = section.querySelector<HTMLElement>('[data-release-size]');
+          const shaEl = section.querySelector<HTMLElement>('[data-release-sha]');
+          const notesWrap = section.querySelector<HTMLElement>('[data-release-notes-wrap]');
+          const notesEl = section.querySelector<HTMLElement>('[data-release-notes]');
+
+          if (linkEl) linkEl.href = url;
+          if (ctaEl) ctaEl.textContent = `${prefix} v${versionName}`;
+          if (sizeEl) sizeEl.textContent = formattedSize;
+          if (shaEl) shaEl.textContent = sha256;
+          if (notesWrap && notesEl) {
+            notesEl.textContent = notes;
+            notesWrap.classList.toggle('hidden', notes.length === 0);
+          }
+
+          for (const el of section.querySelectorAll<HTMLElement>('[data-release-available]')) {
+            el.classList.remove('hidden');
+          }
+          for (const el of section.querySelectorAll<HTMLElement>('[data-release-pending]')) {
+            el.classList.add('hidden');
+          }
+        }
+      })
+      .catch(() => {
+        // Keep build-time snapshot when network is unavailable.
+      });
+  }
+</script>
